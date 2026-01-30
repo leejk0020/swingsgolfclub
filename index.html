@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스윙스 골프클럽 조편성</title>
+    
+    <!-- React 및 라이브러리 불러오기 -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide 아이콘 라이브러리 제거하고 직접 정의하여 오류 방지 -->
+
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        body { font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif; }
+        
+        /* 인쇄 설정 */
+        @media print {
+            .no-print { display: none !important; }
+            .print-break-avoid { break-inside: avoid; }
+            body { background-color: white; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        // --- 아이콘 컴포넌트 직접 정의 (오류 해결을 위해 Inline SVG 사용) ---
+        const IconBase = ({ children, size = 24, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                {children}
+            </svg>
+        );
+
+        const Trophy = (props) => (
+            <IconBase {...props}>
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                <path d="M4 22h16" />
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+            </IconBase>
+        );
+
+        const Calendar = (props) => (
+            <IconBase {...props}>
+                <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>
+            </IconBase>
+        );
+
+        const Clock = (props) => (
+            <IconBase {...props}>
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </IconBase>
+        );
+
+        const MapPin = (props) => (
+            <IconBase {...props}>
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+            </IconBase>
+        );
+
+        const Flag = (props) => (
+            <IconBase {...props}>
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>
+            </IconBase>
+        );
+
+        const Copy = (props) => (
+            <IconBase {...props}>
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+            </IconBase>
+        );
+
+        const Check = (props) => (
+            <IconBase {...props}>
+                <polyline points="20 6 9 17 4 12"/>
+            </IconBase>
+        );
+        // ------------------------------------------------------------------
+
+        const SwingsGolfPairings = () => {
+            const [copied, setCopied] = useState(false);
+
+            // 데이터 (8개조)
+            const [groups] = useState([
+                { id: 1, name: "1조-1번방", teeTime: "13:00", players: ["김철수", "이영희", "박민수", "최지우"], color: "bg-emerald-100 border-emerald-500" },
+                { id: 2, name: "2조-2번방", teeTime: "13:02", players: ["정수민", "강하늘", "조민재", "윤서연"], color: "bg-blue-100 border-blue-500" },
+                { id: 3, name: "3조-3번방", teeTime: "13:04", players: ["임재현", "한미소", "오동석", "신예은"], color: "bg-emerald-100 border-emerald-500" },
+                { id: 4, name: "4조-4번방", teeTime: "13:06", players: ["송기훈", "문채원", "류승룡", "배수지"], color: "bg-blue-100 border-blue-500" },
+                { id: 5, name: "5조-6번방", teeTime: "13:00", players: ["서강준", "권나라", "홍길동", "장그래"], color: "bg-emerald-100 border-emerald-500" },
+                { id: 6, name: "6조-7번방", teeTime: "13:02", players: ["안정환", "김연아", "박지성", "손흥민"], color: "bg-blue-100 border-blue-500" },
+                { id: 7, name: "7조-8번방", teeTime: "13:04", players: ["유재석", "강호동", "신동엽", "이경규"], color: "bg-emerald-100 border-emerald-500" },
+                { id: 8, name: "8조-9번방", teeTime: "13:06", players: ["이효리", "비", "아이유", "성시경"], color: "bg-blue-100 border-blue-500" }
+            ]);
+
+            // 밴드 텍스트 복사 기능
+            const handleCopyForBand = () => {
+                let text = `⛳ 스윙스 골프클럽 1월 최종전 조편성 ⛳\n`;
+                text += `📅 2026년 1월 31일 (토)\n`;
+                text += `📍 파인힐스 골프&호텔 - LAKE / HILLS\n\n`;
+                text += `--------------------------------\n\n`;
+
+                groups.forEach(group => {
+                    text += `🔹 ${group.name} (${group.teeTime})\n`;
+                    text += `   L ${group.players[0]}\n`; 
+                    text += `     ${group.players.slice(1).join(', ')}\n\n`;
+                });
+                
+                text += `--------------------------------\n`;
+                text += `* 경기 시작 30분 전까지 대회장에 출석해 주시기 바랍니다.\n`;
+                text += `📢 Swings Golf Club Committee`;
+
+                // 클립보드 복사 (모바일 호환성)
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        setCopied(true);
+                        setTimeout(() => setCopied(false), 2000);
+                    }).catch(err => copyFallback(text));
+                } else {
+                    copyFallback(text);
+                }
+            };
+
+            const copyFallback = (text) => {
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    setCopied(true);
+                    setTimeout(() => setCopied(false), 2000);
+                } catch (err) {
+                    alert("복사에 실패했습니다.");
+                }
+                document.body.removeChild(textArea);
+            };
+
+            return (
+                <div className="min-h-screen pb-12">
+                    {/* Header */}
+                    <header className="bg-emerald-800 text-white shadow-lg">
+                        <div className="max-w-6xl mx-auto px-6 py-8">
+                            <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+                                <div className="flex items-center gap-3">
+                                    <div className="p-3 bg-white/20 rounded-full">
+                                        <Trophy size={32} className="text-yellow-300" />
+                                    </div>
+                                    <div>
+                                        <h1 className="text-3xl font-bold tracking-tight">Swings Golf Club</h1>
+                                        <p className="text-emerald-200 mt-1">1월 최종전 조편성 리스트</p>
+                                    </div>
+                                </div>
+                                <div className="flex flex-col items-end gap-2 text-sm md:text-base">
+                                    <div className="flex items-center gap-2">
+                                        <Calendar size={18} />
+                                        <span>2026년 1월 31일 (토)</span>
+                                    </div>
+                                    <div className="flex items-center gap-2">
+                                        <MapPin size={18} />
+                                        <span>파인힐스 골프&호텔 - LAKE / HILLS</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+
+                    {/* Main Content */}
+                    <main className="max-w-6xl mx-auto px-6 py-8">
+                        {/* Controls */}
+                        <div className="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4 no-print">
+                            <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-lg shadow-sm border border-gray-200 text-gray-600">
+                                <Flag className="text-red-500" size={20} />
+                                <span className="font-medium">총 8개조 / 32명 참가</span>
+                            </div>
+
+                            <button 
+                                onClick={handleCopyForBand}
+                                className={`flex items-center gap-2 px-5 py-2.5 rounded-lg font-medium transition-all shadow-md active:scale-95 ${
+                                    copied 
+                                        ? 'bg-green-600 text-white hover:bg-green-700' 
+                                        : 'bg-emerald-600 text-white hover:bg-emerald-700'
+                                }`}
+                            >
+                                {copied ? <Check size={18} /> : <Copy size={18} />}
+                                <span>{copied ? '복사되었습니다!' : '밴드 게시글용 텍스트 복사'}</span>
+                            </button>
+                        </div>
+
+                        {/* Grid */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            {groups.map((group) => (
+                                <div 
+                                    key={group.id} 
+                                    className="bg-white rounded-xl shadow-md overflow-hidden border border-gray-200 hover:shadow-lg transition duration-300 flex flex-col print-break-avoid"
+                                >
+                                    <div className={`${group.color} px-4 py-3 border-l-4 flex justify-between items-center`}>
+                                        <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2">
+                                            <span className="bg-white text-gray-800 text-xs font-bold px-2 py-1 rounded-full border border-gray-300">
+                                                {group.id}
+                                            </span>
+                                            {group.name}
+                                        </h2>
+                                        <div className="flex items-center gap-1 text-sm font-semibold text-gray-700 bg-white/60 px-2 py-1 rounded-md">
+                                            <Clock size={14} />
+                                            {group.teeTime}
+                                        </div>
+                                    </div>
+
+                                    <div className="p-4 flex-grow">
+                                        <ul className="space-y-3">
+                                            {group.players.map((player, index) => (
+                                                <li key={index} className="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition">
+                                                    <div className="flex-shrink-0 w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center text-gray-500 font-bold text-xs">
+                                                        {index === 0 ? 'L' : index + 1}
+                                                    </div>
+                                                    <span className="font-medium text-gray-700 text-lg">
+                                                        {player}
+                                                    </span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        {/* Footer */}
+                        <div className="mt-12 text-center text-gray-500 text-sm">
+                            <p className="mb-2">* 경기 시작 30분 전까지 대회장에 출석해 주시기 바랍니다.</p>
+                            <p>Swings Golf Club Committee</p>
+                        </div>
+                    </main>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<SwingsGolfPairings />);
+    </script>
+</body>
+</html>
