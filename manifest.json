@@ -1,0 +1,14 @@
+{
+  "name": "SWINGS '27 — 스윙스 골프클럽 통합 플랫폼",
+  "short_name": "SWINGS '27",
+  "description": "스윙스 골프클럽 2027 뉴 제너레이션 통합 스마트 플랫폼",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A1F18",
+  "theme_color": "#0A1F18",
+  "lang": "ko-KR",
+  "icons": [
+    { "src": "swings-logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
